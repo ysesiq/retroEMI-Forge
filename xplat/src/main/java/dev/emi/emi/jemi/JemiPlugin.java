@@ -76,8 +76,6 @@ public class JemiPlugin implements IModPlugin, EmiPlugin {
 //	public static BiPredicate<IIngredientTypeWithSubtypes<? extends Object, ? extends Object>, Object> hasSubtype = (a, b) -> true;
 	public static IIngredientRegistry ingredientRegistry;
 
-
-
 //	@Override
 //	public ResourceLocation getPluginUid() {
 //		return EmiPort.id("emi:jemi");
@@ -259,6 +257,9 @@ public class JemiPlugin implements IModPlugin, EmiPlugin {
 					}
 					continue;
 				}
+//				if (id.getPath().startsWith("tag_recipes/")) {
+//					continue;
+//				}
 				if (handledNamespaces.contains(id.getNamespace())) {
 					EmiLog.info("[JEMI] Skipping recipe category " + id + " because mod is already handled");
 					continue;
