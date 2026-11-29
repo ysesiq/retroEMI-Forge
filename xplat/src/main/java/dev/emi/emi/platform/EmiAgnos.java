@@ -160,4 +160,10 @@ public abstract class EmiAgnos {
 	}
 
 	protected abstract boolean isEnchantableAgnos(ItemStack stack, Enchantment enchantment);
+
+//	public static Object2FloatMap<ItemConvertible> getComposterMap() {
+//		return delegate.getComposterMapAgnos();
+//	}
+//
+//	protected abstract Object2FloatMap<ItemConvertible> getComposterMapAgnos();
 }
