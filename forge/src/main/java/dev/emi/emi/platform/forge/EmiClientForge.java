@@ -17,9 +17,9 @@ import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.gui.inventory.GuiContainer;
 import net.minecraft.client.gui.inventory.GuiContainerCreative;
 import net.minecraft.client.resources.IReloadableResourceManager;
+import net.minecraftforge.client.event.GuiContainerEvent;
 import net.minecraftforge.client.event.GuiScreenEvent;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
-import net.minecraftforge.fml.common.gameevent.TickEvent;
 import net.minecraftforge.fml.common.network.FMLNetworkEvent;
 import shim.net.minecraft.resource.ResourceReloader;
 
@@ -60,6 +60,21 @@ public class EmiClientForge {
 		if (base != null) {
 			Minecraft client = Minecraft.getMinecraft();
 			EmiScreenManager.drawBackground(context, event.getMouseX(), event.getMouseY(), client.getRenderPartialTicks());
+		}
+	}
+
+	@SubscribeEvent
+	public void renderScreenForeground(GuiContainerEvent.DrawForeground event) {
+		EmiDrawContext context = EmiDrawContext.instance();
+		GuiContainer screen = event.getGuiContainer();
+		EmiScreenBase base = EmiScreenBase.of(screen);
+		if (base != null) {
+			Minecraft client = Minecraft.getMinecraft();
+			context.push();
+			context.translate(-screen.getGuiLeft(), -screen.getGuiTop());
+			EmiPort.setPositionTexShader();
+			EmiScreenManager.render(context, event.getMouseX(), event.getMouseY(), client.getRenderPartialTicks());
+			context.pop();
 		}
 	}
 

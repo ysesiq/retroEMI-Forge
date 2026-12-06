@@ -53,7 +53,7 @@ public class ItemEmiStack extends EmiStack implements Batchable {
 	}
 
 	public ItemEmiStack(ItemStack stack, long amount) {
-		this(stack.getItem(), stack.getTagCompound(), amount, stack.getItemDamage());
+		this(stack.getItem(), stack.getTagCompound(), amount, stack.getMetadata());
 	}
 
 	public ItemEmiStack(Item item, NBTTagCompound components, long amount, int subtype) {

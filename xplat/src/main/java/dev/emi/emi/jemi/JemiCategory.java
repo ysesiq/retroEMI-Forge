@@ -31,6 +31,7 @@ public class JemiCategory extends EmiRecipeCategory {
 					context.drawCenteredTextWithShadow(EmiPort.literal(title.substring(0, Math.min(2, title.length()))), x + 8, y + 2);
 				}
 			}
+			context.enableBlend();
 		};
 		this.simplified = this.icon;
 		this.category = category;

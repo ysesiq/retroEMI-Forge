@@ -22,12 +22,12 @@ public class GuiContainerMixin extends GuiScreen {
 		EmiScreenManager.addWidgets(this);
 	}
 
-	@Inject(method = "drawScreen", at = @At("TAIL"))
-	private void emiRender(int mouseX, int mouseY, float partialTicks, CallbackInfo ci) {
-		EmiDrawContext context = EmiDrawContext.instance();
-		context.push();
-		EmiPort.setPositionTexShader();
-		EmiScreenManager.render(context, mouseX, mouseY, partialTicks);
-		context.pop();
-	}
+//	@Inject(method = "drawScreen", at = @At("TAIL"))
+//	private void emiRender(int mouseX, int mouseY, float partialTicks, CallbackInfo ci) {
+//		EmiDrawContext context = EmiDrawContext.instance();
+//		context.push();
+//		EmiPort.setPositionTexShader();
+//		EmiScreenManager.render(context, mouseX, mouseY, partialTicks);
+//		context.pop();
+//	}
 }
