@@ -6,8 +6,6 @@ import dev.emi.emi.api.recipe.EmiCraftingRecipe;
 import dev.emi.emi.api.stack.EmiIngredient;
 import dev.emi.emi.api.stack.EmiStack;
 import dev.emi.emi.mixin.accessor.ShapedOreRecipeAccessor;
-import dev.emi.emi.mixin.accessor.ShapedRecipesAccessor;
-import dev.emi.emi.mixin.accessor.ShapelessRecipesAccessor;
 import net.minecraft.block.Block;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.ShapedRecipes;
@@ -28,9 +26,9 @@ public class SyntheticIdentifier {
 		if (o == null) {
 			return EmiPort.id( "null:null");
 		} else if (o instanceof ShapedRecipes sr) {
-			return  EmiPort.id("shaped:" + ((ShapedRecipesAccessor) sr).getRecipeWidth() + "x" + ((ShapedRecipesAccessor) sr).getRecipeHeight() + "/" + describeFlat(((ShapedRecipesAccessor) sr).getRecipeItems()) + "/" + describe(sr.getRecipeOutput()));
+			return  EmiPort.id("shaped:" + sr.recipeWidth + "x" + sr.recipeHeight + "/" + describeFlat(sr.recipeItems) + "/" + describe(sr.getRecipeOutput()));
 		} else if (o instanceof ShapelessRecipes sr) {
-			return  EmiPort.id("shapeless:" + describeFlat(((ShapelessRecipesAccessor)sr).getRecipeItems()) + "/" + describe(sr.getRecipeOutput()));
+			return  EmiPort.id("shapeless:" + describeFlat(sr.recipeItems) + "/" + describe(sr.getRecipeOutput()));
 		} else if (o instanceof ShapedOreRecipe sr) {
 			return  EmiPort.id("shaped_ore:" + ((ShapedOreRecipeAccessor) sr).getRecipeWidth() + "x" + ((ShapedOreRecipeAccessor) sr).getRecipeHeight() + "/" + describe(sr.getRecipeOutput()));
 		} else if (o instanceof ShapelessOreRecipe sr) {

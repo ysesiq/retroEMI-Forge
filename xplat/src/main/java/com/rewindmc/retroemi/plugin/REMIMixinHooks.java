@@ -3,7 +3,6 @@ package com.rewindmc.retroemi.plugin;
 import java.util.regex.Pattern;
 
 import com.rewindmc.retroemi.RetroEMI;
-import dev.emi.emi.mixin.accessor.FontRendererAccessor;
 import dev.emi.emi.runtime.EmiDrawContext;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.FontRenderer;
@@ -25,7 +24,7 @@ public class REMIMixinHooks {
 		}
 		if (shadow) color = (color & 0xFCFCFC) >> 2 | (color & 0xFF000000);
 		EmiDrawContext context = EmiDrawContext.instance();
-		context.setColor((color >> 16) / 255F, (color >> 8 & 255) / 255F, (color & 255) / 255F, ((FontRendererAccessor) subject).getAlpha());
+		context.setColor((color >> 16) / 255F, (color >> 8 & 255) / 255F, (color & 255) / 255F, subject.alpha);
 	}
 
 	// InventoryEffectRender

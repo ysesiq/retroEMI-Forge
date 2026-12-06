@@ -12,7 +12,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Comparator;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -53,7 +52,6 @@ import dev.emi.emi.handler.CraftingRecipeHandler;
 import dev.emi.emi.handler.InventoryRecipeHandler;
 import dev.emi.emi.mixin.accessor.GuiContainerAccessor;
 import dev.emi.emi.mixin.accessor.ItemToolAccessor;
-import dev.emi.emi.mixin.accessor.ShapedRecipesAccessor;
 import dev.emi.emi.platform.EmiAgnos;
 import dev.emi.emi.recipe.EmiAnvilRecipe;
 import dev.emi.emi.recipe.EmiCookingRecipe;
@@ -88,7 +86,6 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemArmor;
 import net.minecraft.item.ItemHoe;
 import net.minecraft.item.ItemStack;
-import net.minecraft.item.crafting.CraftingManager;
 import net.minecraft.item.crafting.FurnaceRecipes;
 import net.minecraft.item.crafting.IRecipe;
 import net.minecraft.item.crafting.RecipeFireworks;
@@ -273,8 +270,7 @@ public class VanillaPlugin implements EmiPlugin {
 						EmiStack.of(Items.filled_map),
 						new ResourceLocation("minecraft", "map_extending"), false), recipe);
 			} else if (recipe instanceof ShapedRecipes shaped) {
-				ShapedRecipesAccessor accessor = (ShapedRecipesAccessor) shaped;
-				if (accessor.getRecipeWidth() <= 3 && accessor.getRecipeHeight() <= 3) {
+				if (shaped.recipeWidth <= 3 && shaped.recipeHeight <= 3) {
 					addRecipeSafe(registry, () -> new EmiShapedRecipe(shaped), recipe);
 				}
 			} else if (recipe instanceof ShapelessRecipes shapeless && shapeless.getRecipeSize() <= 9) {

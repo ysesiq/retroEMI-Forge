@@ -4,6 +4,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.BiFunction;
 
+import dev.emi.emi.mixin.accessor.InventoryCraftingAccessor;
+import net.minecraft.inventory.InventoryCrafting;
 import org.jetbrains.annotations.Nullable;
 
 import com.google.common.collect.Lists;
@@ -85,11 +87,15 @@ public class EmiRecipeFiller {
 			if ((type != null || screenHandler instanceof ContainerPlayer) && handlers.containsKey(type)) {
 				return (List<EmiRecipeHandler<T>>) (List<?>) handlers.get(type);
 			}
-			for (Slot slot : (List<Slot>) screen.inventorySlots.inventorySlots) {
+			for (Slot slot : screen.inventorySlots.inventorySlots) {
 				if (slot instanceof SlotCrafting crs) {
 					var inv = ((SlotCraftingAccessor) crs).getCraftMatrix();
-					if (inv != null && inv.getSizeInventory() > 0) {
-						return shim.java.List.of(new CoercedRecipeHandler<T>(crs));
+					if (inv instanceof InventoryCrafting cInv) {
+						int width = ((InventoryCraftingAccessor) cInv).getWidth();
+						int height = inv.getSizeInventory() / width;
+						if (width > 0 && height > 0) {
+							return shim.java.List.of(new CoercedRecipeHandler<T>(crs, cInv));
+						}
 					}
 				}
 			}
