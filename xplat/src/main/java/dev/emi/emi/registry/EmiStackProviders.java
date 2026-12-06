@@ -11,10 +11,10 @@ import dev.emi.emi.api.EmiStackProvider;
 import dev.emi.emi.api.recipe.EmiRecipe;
 import dev.emi.emi.api.stack.EmiStack;
 import dev.emi.emi.api.stack.EmiStackInteraction;
-import dev.emi.emi.mixin.accessor.GuiContainerAccessor;
 import dev.emi.emi.mixin.accessor.SlotCraftingAccessor;
 import dev.emi.emi.runtime.ProxyRecipeManager;
 import net.minecraft.client.gui.GuiScreen;
+import net.minecraft.client.gui.inventory.GuiContainer;
 import net.minecraft.inventory.InventoryCrafting;
 import net.minecraft.inventory.Slot;
 import net.minecraft.inventory.SlotCrafting;
@@ -47,8 +47,8 @@ public class EmiStackProviders {
 				return stack;
 			}
 		}
-		if (notClick && screen instanceof GuiContainerAccessor handled) {
-			Slot s = handled.getTheSlot();
+		if (notClick && screen instanceof GuiContainer handled) {
+			Slot s = handled.getSlotUnderMouse();
 			if (s != null) {
 				ItemStack stack = s.getStack();
 				if (!stack.isEmpty()) {

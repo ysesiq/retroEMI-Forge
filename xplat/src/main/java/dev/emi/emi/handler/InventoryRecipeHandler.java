@@ -92,12 +92,12 @@ public class InventoryRecipeHandler implements StandardRecipeHandler<ContainerPl
 		int h = 0;
 		EmiCraftingRecipe ecr = null;
 		if (sh instanceof ContainerWorkbench arsh) {
-			w = ((InventoryCraftingAccessor)arsh.craftMatrix).getInventoryWidth();
-			h = arsh.craftMatrix.getSizeInventory() / ((InventoryCraftingAccessor)arsh.craftMatrix).getInventoryWidth();
+			w = arsh.craftMatrix.getWidth();
+			h = arsh.craftMatrix.getSizeInventory() / arsh.craftMatrix.getWidth();
 		}
 		if (sh instanceof ContainerPlayer arsh) {
-			w = ((InventoryCraftingAccessor)arsh.craftMatrix).getInventoryWidth();
-			h = arsh.craftMatrix.getSizeInventory() / ((InventoryCraftingAccessor)arsh.craftMatrix).getInventoryWidth();
+			w = arsh.craftMatrix.getWidth();
+			h = arsh.craftMatrix.getSizeInventory() / arsh.craftMatrix.getWidth();
 		}
 		if (recipe instanceof EmiCraftingRecipe crafting) {
 			ecr = crafting;

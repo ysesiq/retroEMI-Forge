@@ -16,10 +16,6 @@
 		"NetHandlerPlayClientMixin",
 		"ResourcePackRepositoryMixin",
 		"SlotCraftingMixin",
-		"accessor.AbstractResourcePackAccessor",
-		"accessor.FontRendererAccessor",
-		"accessor.GuiContainerAccessor",
-		"accessor.GuiRecipeBookAccessor",
 		"accessor.GuiTextFieldAccessor",
 		"accessor.LegacyV2AdapterAccessor",
 		"accessor.RenderItemAccessor",
@@ -28,10 +24,6 @@
 	"mixins": [
 		"accessor.InventoryCraftingAccessor",
 		"accessor.ItemToolAccessor",
-		"accessor.ShapedOreRecipeAccessor",
-		"accessor.ShapedRecipesAccessor",
-		"accessor.ShapelessRecipesAccessor",
-		"accessor.SlotAccessor",
 		"accessor.SlotCraftingAccessor",
 		"conversion.ItemMixin",
 		"conversion.ItemStackMixin"

@@ -16,7 +16,6 @@ import java.util.zip.ZipFile;
 
 import dev.emi.emi.EmiPort;
 import dev.emi.emi.data.EmiData;
-import dev.emi.emi.mixin.accessor.AbstractResourcePackAccessor;
 import dev.emi.emi.mixin.accessor.LegacyV2AdapterAccessor;
 import dev.emi.emi.registry.EmiTags;
 import dev.emi.emi.runtime.EmiReloadManager;
@@ -89,7 +88,7 @@ public class EmiResourceManager implements ISelectiveResourceReloadListener {
 		synchronized (PACK_PATHS) {
 			return PACK_PATHS.computeIfAbsent(pack, p -> {
 				if (p instanceof FileResourcePack frp) {
-					try (ZipFile zip = new ZipFile(((AbstractResourcePackAccessor) frp).getResourcePackFile())) {
+					try (ZipFile zip = new ZipFile(frp.resourcePackFile)) {
 						return zip.stream()
 							.filter(ze -> !ze.isDirectory())
 							.map(ZipEntry::getName)
@@ -98,7 +97,7 @@ public class EmiResourceManager implements ISelectiveResourceReloadListener {
 					} catch (IOException ignored) {
 					}
 				} else if (p instanceof FMLFolderResourcePack ffrp) { // For dev environment
-					Path assets = ((AbstractResourcePackAccessor) ffrp).getResourcePackFile().toPath().resolve("assets");
+					Path assets = ffrp.resourcePackFile.toPath().resolve("assets");
 					if (Files.isDirectory(assets)) {
 						try (Stream<Path> walk = Files.walk(assets)) {
 							return walk

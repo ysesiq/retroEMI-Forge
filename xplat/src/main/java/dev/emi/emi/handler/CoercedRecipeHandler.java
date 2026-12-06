@@ -9,7 +9,6 @@ import dev.emi.emi.api.recipe.EmiRecipe;
 import dev.emi.emi.api.recipe.VanillaEmiRecipeCategories;
 import dev.emi.emi.api.recipe.handler.StandardRecipeHandler;
 import dev.emi.emi.mixin.accessor.InventoryCraftingAccessor;
-import dev.emi.emi.mixin.accessor.SlotAccessor;
 import dev.emi.emi.mixin.accessor.SlotCraftingAccessor;
 import net.minecraft.client.Minecraft;
 import net.minecraft.inventory.Container;
@@ -20,7 +19,7 @@ import net.minecraft.inventory.SlotCrafting;
 
 public class CoercedRecipeHandler<T extends Container> implements StandardRecipeHandler<T> {
 	private SlotCrafting output;
-	private IInventory inv;
+	private InventoryCrafting inv;
 
 	public CoercedRecipeHandler(SlotCrafting output) {
 		this.output = output;
@@ -49,14 +48,14 @@ public class CoercedRecipeHandler<T extends Container> implements StandardRecipe
 	@Override
 	public List<Slot> getCraftingSlots(Container handler) {
 		List<Slot> slots = Lists.newArrayList();
-		int width = inv instanceof InventoryCrafting ic ? ((InventoryCraftingAccessor) ic).getInventoryWidth() : 3;
-		int height = inv.getSizeInventory() / width;
+		int width = inv.getWidth();
+		int height = inv.getHeight();
 		for (int i = 0; i < 9; i++) {
 			slots.add(null);
 		}
-		for (Slot slot : (List<Slot>) handler.inventorySlots) { //Something about this is broken, not sure what
-			if (slot.inventory == inv && ((SlotAccessor) slot).getSlotIndex() < width * height && ((SlotAccessor) slot).getSlotIndex() >= 0) {
-				int index = ((SlotAccessor) slot).getSlotIndex();
+		for (Slot slot : handler.inventorySlots) { //Something about this is broken, not sure what
+			if (slot.inventory == inv && slot.getSlotIndex() < width * height && slot.getSlotIndex() >= 0) {
+				int index = slot.getSlotIndex();
 				index = index * 3 / width;
 				slots.set(index, slot);
 			}
@@ -68,8 +67,8 @@ public class CoercedRecipeHandler<T extends Container> implements StandardRecipe
 	public boolean supportsRecipe(EmiRecipe recipe) {
 		if (recipe.getCategory() == VanillaEmiRecipeCategories.CRAFTING && recipe.supportsRecipeTree()) {
 			if (recipe instanceof EmiCraftingRecipe crafting) {
-				int width = inv instanceof InventoryCrafting ic ? ((InventoryCraftingAccessor) ic).getInventoryWidth() : 3;
-				int height = inv.getSizeInventory() / width;
+				int width = inv.getWidth();
+				int height = inv.getHeight();
 				return crafting.canFit(width, height);
 			}
 			return true;
