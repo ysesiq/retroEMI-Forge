@@ -12,9 +12,14 @@ import dev.emi.emi.api.stack.EmiStack;
 import dev.emi.emi.jemi.impl.JemiIngredients;
 import dev.emi.emi.mixin.jei.accessor.BookmarkOverlayAccessor;
 import dev.emi.emi.mixin.jei.accessor.GuiIconToggleButtonAccessor;
+import dev.emi.emi.mixin.jei.accessor.InputHandlerAccessor;
+import dev.emi.emi.mixin.jei.accessor.InternalAccessor;
 import dev.emi.emi.screen.RecipeScreen;
 import mezz.jei.api.IJeiRuntime;
 import mezz.jei.gui.elements.GuiIconButton;
+import mezz.jei.input.IClickedIngredient;
+import mezz.jei.input.InputHandler;
+import mezz.jei.input.IShowsRecipeFocuses;
 import net.minecraft.client.Minecraft;
 import shim.mezz.jei.api.ingredients.ITypedIngredient;
 import dev.emi.emi.platform.EmiAgnos;
@@ -130,5 +135,21 @@ public class JemiUtil {
 		} catch (Throwable ignored) {
 			return false;
 		}
+	}
+
+	public static EmiStack getFocusUnderMouse(int x, int y) {
+		InputHandler inputHandler = InternalAccessor.getInputHandler();
+		if (inputHandler != null) {
+			for (IShowsRecipeFocuses focus : ((InputHandlerAccessor) inputHandler).getShowsRecipeFocuses()) {
+				IClickedIngredient<?> clicked = focus.getIngredientUnderMouse(x, y);
+				if (clicked != null) {
+					EmiStack stack = getStack(clicked.getValue());
+					if (!stack.isEmpty()) {
+						return stack;
+					}
+				}
+			}
+		}
+		return EmiStack.EMPTY;
 	}
 }

@@ -14,6 +14,8 @@
 		"jei.accessor.GuiIconToggleButtonAccessor",
 		"jei.accessor.IngredientFilterAccessor",
 		"jei.accessor.IngredientListOverlayAccessor",
+		"jei.accessor.InputHandlerAccessor",
+		"jei.accessor.InternalAccessor",
 		"jei.accessor.RecipesGuiAccessor"
 	],
 	"injectors": {

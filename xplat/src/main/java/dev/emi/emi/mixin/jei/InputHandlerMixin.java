@@ -1,5 +1,6 @@
 package dev.emi.emi.mixin.jei;
 
+import dev.emi.emi.config.EmiConfig;
 import dev.emi.emi.jemi.JemiScreenSwitch;
 import mezz.jei.config.KeyBindings;
 import mezz.jei.input.InputHandler;
@@ -14,6 +15,8 @@ public class InputHandlerMixin {
 	private void switchRecipeGui(char c, int eventKey, CallbackInfoReturnable<Boolean> cir) {
 		if (KeyBindings.toggleOverlay.isActiveAndMatches(eventKey) && JemiScreenSwitch.handle()) {
 			cir.setReturnValue(true);
+		} else if (EmiConfig.enabled) {
+			cir.setReturnValue(false);
 		}
 	}
 }
