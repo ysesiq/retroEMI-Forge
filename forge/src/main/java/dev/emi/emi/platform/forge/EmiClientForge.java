@@ -60,23 +60,25 @@ public class EmiClientForge {
 		if (base != null) {
 			Minecraft client = Minecraft.getMinecraft();
 			EmiScreenManager.drawBackground(context, event.getMouseX(), event.getMouseY(), client.getRenderPartialTicks());
+			EmiPort.setPositionTexShader();
+			EmiScreenManager.render(context, event.getMouseX(), event.getMouseY(), client.getRenderPartialTicks());
 		}
 	}
 
-	@SubscribeEvent
-	public void renderScreenForeground(GuiContainerEvent.DrawForeground event) {
-		EmiDrawContext context = EmiDrawContext.instance();
-		GuiContainer screen = event.getGuiContainer();
-		EmiScreenBase base = EmiScreenBase.of(screen);
-		if (base != null) {
-			Minecraft client = Minecraft.getMinecraft();
-			context.push();
-			context.translate(-screen.getGuiLeft(), -screen.getGuiTop());
-			EmiPort.setPositionTexShader();
-			EmiScreenManager.render(context, event.getMouseX(), event.getMouseY(), client.getRenderPartialTicks());
-			context.pop();
-		}
-	}
+//	@SubscribeEvent
+//	public void renderScreenForeground(GuiContainerEvent.DrawForeground event) {
+//		EmiDrawContext context = EmiDrawContext.instance();
+//		GuiContainer screen = event.getGuiContainer();
+//		EmiScreenBase base = EmiScreenBase.of(screen);
+//		if (base != null) {
+//			Minecraft client = Minecraft.getMinecraft();
+//			context.push();
+//			context.translate(-screen.getGuiLeft(), -screen.getGuiTop());
+//			EmiPort.setPositionTexShader();
+//			EmiScreenManager.render(context, event.getMouseX(), event.getMouseY(), client.getRenderPartialTicks());
+//			context.pop();
+//		}
+//	}
 
 	@SubscribeEvent
 	public void postRenderScreen(GuiScreenEvent.DrawScreenEvent.Post event) {
