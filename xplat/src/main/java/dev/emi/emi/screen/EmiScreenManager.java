@@ -43,7 +43,6 @@ import dev.emi.emi.config.SidebarTheme;
 import dev.emi.emi.config.SidebarType;
 import dev.emi.emi.input.EmiBind;
 import dev.emi.emi.input.EmiInput;
-import dev.emi.emi.jemi.JemiPlugin;
 import dev.emi.emi.jemi.JemiUtil;
 import dev.emi.emi.network.CreateItemC2SPacket;
 import dev.emi.emi.network.EmiNetwork;
@@ -923,7 +922,7 @@ public class EmiScreenManager {
 			if (EmiConfig.searchSidebar == SidebarSide.RIGHT) {
 				search.x = panels.get(1).space.tx;
 				search.y = screen.height - 21;
-				search.setWidth(panels.get(1).space.tw * ENTRY_SIZE - JemiUtil.getConfigButtonWidth(JemiPlugin.runtime));
+				search.setWidth(panels.get(1).space.tw * ENTRY_SIZE - JemiUtil.getConfigButtonWidth());
 			} else {
 				search.x = panels.get(0).space.tx;
 				search.y = screen.height - 21 - 21;
