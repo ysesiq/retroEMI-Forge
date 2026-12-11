@@ -12,6 +12,8 @@ import com.google.common.collect.Maps;
 
 import dev.emi.emi.EmiPort;
 import dev.emi.emi.EmiUtil;
+import dev.emi.emi.config.EmiConfig;
+import dev.emi.emi.config.JemiMode;
 import dev.emi.emi.api.EmiEntrypoint;
 import dev.emi.emi.api.EmiPlugin;
 import dev.emi.emi.api.EmiRegistry;
@@ -70,7 +72,7 @@ import shim.net.minecraft.text.Text;
 @JEIPlugin
 @EmiEntrypoint
 public class JemiPlugin implements IModPlugin, EmiPlugin {
-	static final Map<EmiRecipeCategory, IRecipeCategory<?>> CATEGORY_MAP = Maps.newHashMap();
+	public static final Map<EmiRecipeCategory, IRecipeCategory<?>> CATEGORY_MAP = Maps.newHashMap();
 	private static ISubtypeRegistry subtypeRegistry;
 	public static IJeiRuntime runtime;
 //	public static BiPredicate<IIngredientTypeWithSubtypes<? extends Object, ? extends Object>, Object> hasSubtype = (a, b) -> true;
@@ -94,6 +96,7 @@ public class JemiPlugin implements IModPlugin, EmiPlugin {
 			@Override
 			public @NonNull List<Rectangle> getGuiExtraAreas() {
 				List<Rectangle> areas = Lists.newArrayList();
+				if (EmiConfig.jemiMode == JemiMode.OVERRIDE) return areas;
 				GuiIconButton configButton = JemiUtil.getConfigButton(runtime);
 				if (configButton.visible) {
 					areas.add(new Rectangle(configButton.x, configButton.y, configButton.width, configButton.height));
@@ -117,7 +120,7 @@ public class JemiPlugin implements IModPlugin, EmiPlugin {
 
 	@Override
 	public void onRuntimeAvailable(IJeiRuntime runtime) {
-		JemiPlugin.runtime = runtime;
+		JemiPlugin.runtime = Internal.getRuntime();
 	}
 
 //	@Override
@@ -156,7 +159,7 @@ public class JemiPlugin implements IModPlugin, EmiPlugin {
 		Set<String> handledNamespaces = EmiAgnos.getPlugins().stream().map(EmiPluginContainer::id).collect(Collectors.toSet());
 
 		EmiReloadManager.step(EmiPort.literal("Loading information from JEI..."), 5_000);
-		registry.addGenericExclusionArea((screen, consumer) -> {
+		if (EmiConfig.jemiMode == JemiMode.COEXIST) registry.addGenericExclusionArea((screen, consumer) -> {
 			if (runtime != null && ((IngredientListOverlayAccessor) runtime.getIngredientListOverlay()).getGuiScreenHelper() != null) {
 				Set<Rectangle> areas = ((IngredientListOverlayAccessor) runtime.getIngredientListOverlay()).getGuiScreenHelper().getGuiExclusionAreas();
 				for (Rectangle r : areas) {

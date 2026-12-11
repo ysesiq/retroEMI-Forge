@@ -10,6 +10,7 @@ import java.util.List;
 
 @Mixin(value = RecipesGui.class, remap = false)
 public interface RecipesGuiAccessor {
+
 	@Accessor("recipeLayouts") List<RecipeLayout> getRecipeLayouts();
 
 	@Accessor("logic") IRecipeGuiLogic getRecipeGuiLogic();

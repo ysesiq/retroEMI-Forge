@@ -9,6 +9,8 @@ import com.google.common.collect.Sets;
 
 import dev.emi.emi.api.stack.EmiIngredient;
 import dev.emi.emi.api.stack.EmiStack;
+import dev.emi.emi.config.EmiConfig;
+import dev.emi.emi.config.JemiMode;
 import dev.emi.emi.jemi.impl.JemiIngredients;
 import dev.emi.emi.mixin.jei.accessor.BookmarkOverlayAccessor;
 import dev.emi.emi.mixin.jei.accessor.GuiIconToggleButtonAccessor;
@@ -112,12 +114,12 @@ public class JemiUtil {
 		return ((GuiIconToggleButtonAccessor) ((BookmarkOverlayAccessor) runtime.getBookmarkOverlay()).getBookmarkButton()).getInternalButton();
 	}
 
-	public static int getConfigButtonWidth(IJeiRuntime runtime) {
+	public static int getConfigButtonWidth() {
 		try {
-			if (Minecraft.getMinecraft().currentScreen instanceof RecipeScreen) return 0;
-			int width = getConfigButton(runtime).getButtonWidth();
+			if (Minecraft.getMinecraft().currentScreen instanceof RecipeScreen || EmiConfig.jemiMode == JemiMode.OVERRIDE) return 0;
+			int width = getConfigButton(JemiPlugin.runtime).getButtonWidth();
 			return width > 0 ? width : 20;
-		} catch (Exception ignored) {
+		} catch (Throwable ignored) {
 			return 0;
 		}
 	}

@@ -10,6 +10,8 @@ import dev.emi.emi.api.EmiApi;
 import dev.emi.emi.api.recipe.EmiRecipe;
 import dev.emi.emi.api.recipe.EmiRecipeCategory;
 import dev.emi.emi.api.stack.EmiStack;
+import dev.emi.emi.config.EmiConfig;
+import dev.emi.emi.config.JemiMode;
 import dev.emi.emi.mixin.jei.accessor.RecipesGuiAccessor;
 import dev.emi.emi.screen.RecipeScreen;
 import mezz.jei.api.IRecipesGui;
@@ -23,6 +25,9 @@ import net.minecraft.client.gui.inventory.GuiContainer;
 public class JemiScreenSwitch {
 
 	public static boolean handle() {
+		if (EmiConfig.jemiMode == JemiMode.OVERRIDE) {
+			return false;
+		}
 		if (Minecraft.getMinecraft().currentScreen instanceof RecipeScreen rs) {
 			return toJei(rs);
 		} else if (Minecraft.getMinecraft().currentScreen instanceof RecipesGui rg) {

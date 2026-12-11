@@ -58,6 +58,10 @@ public class EmiConfig {
 	@ConfigValue("general.index-source")
 	public static IndexSource indexSource = IndexSource.CREATIVE;
 
+	@Comment("Changing this option requires a game restart\nCoexist: automatically switches to JEI when EMI is hidden, and adjusts the interface\nOverride: fully takes over JEI and disables it")
+	@ConfigValue("general.jemi-mode")
+	public static JemiMode jemiMode = JemiMode.OVERRIDE;
+
 	@ConfigGroup("general.search")
 	@Comment("Which sidebar should be searched using the search bar.")
 	@ConfigValue("general.search-sidebar")

@@ -9,6 +9,8 @@
 		"jei.IngredientListOverlayMixin",
 		"jei.InputHandlerMixin",
 		"jei.JemiConfigMixin",
+		"jei.JemiInternalMixin",
+		"jei.PluginLoaderMixin",
 		"jei.RecipesGuiMixin",
 		"jei.accessor.BookmarkOverlayAccessor",
 		"jei.accessor.GuiIconToggleButtonAccessor",

@@ -8,6 +8,7 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 
 @Mixin(InventoryCrafting.class)
 public interface InventoryCraftingAccessor {
+
 	@Accessor("stackList")
 	NonNullList<ItemStack> getStackList();
 }

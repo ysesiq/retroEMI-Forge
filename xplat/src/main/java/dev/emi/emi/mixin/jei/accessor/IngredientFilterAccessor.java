@@ -7,5 +7,7 @@ import mezz.jei.ingredients.IngredientFilter;
 
 @Mixin(value = IngredientFilter.class, remap = false)
 public interface IngredientFilterAccessor {
-	@Accessor("blacklist") IngredientBlacklistInternal getBlacklist();
+
+	@Accessor("blacklist")
+	IngredientBlacklistInternal getBlacklist();
 }

@@ -8,6 +8,7 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 
 @Mixin(ResourcePackRepository.Entry.class)
 public interface ResourcePackRepositoryEntryAccessor {
+
 	@Accessor("rePackMetadataSection")
 	void setMetadata(PackMetadataSection meta);
 

@@ -7,6 +7,7 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 
 @Mixin(value = Internal.class, remap = false)
 public interface InternalAccessor {
+
 	@Accessor("inputHandler")
 	static InputHandler getInputHandler() {
 		throw new AssertionError();

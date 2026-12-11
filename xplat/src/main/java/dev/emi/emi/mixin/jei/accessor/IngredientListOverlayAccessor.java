@@ -7,5 +7,7 @@ import mezz.jei.gui.overlay.IngredientListOverlay;
 
 @Mixin(value = IngredientListOverlay.class, remap = false)
 public interface IngredientListOverlayAccessor {
-	@Accessor("guiScreenHelper") GuiScreenHelper getGuiScreenHelper();
+
+	@Accessor("guiScreenHelper")
+	GuiScreenHelper getGuiScreenHelper();
 }

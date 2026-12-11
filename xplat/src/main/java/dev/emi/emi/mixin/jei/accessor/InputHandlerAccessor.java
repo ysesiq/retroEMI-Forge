@@ -9,6 +9,7 @@ import java.util.List;
 
 @Mixin(value = InputHandler.class, remap = false)
 public interface InputHandlerAccessor {
+
 	@Accessor("showsRecipeFocuses")
 	List<IShowsRecipeFocuses> getShowsRecipeFocuses();
 }
