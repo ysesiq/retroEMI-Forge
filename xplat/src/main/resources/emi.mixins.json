@@ -11,6 +11,7 @@
 		"GuiContainerMixin",
 		"GuiRecipeBookMixin",
 		"GuiToastMixin",
+		"GuiUtilsMixin",
 		"InventoryEffectRendererMixin",
 		"LocaleMixin",
 		"NetHandlerPlayClientMixin",

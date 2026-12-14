@@ -58,7 +58,7 @@ public class EmiConfig {
 	@ConfigValue("general.index-source")
 	public static IndexSource indexSource = IndexSource.CREATIVE;
 
-	@Comment("Changing this option requires a game restart\nCoexist: automatically switches to JEI when EMI is hidden, and adjusts the interface\nOverride: fully takes over JEI and disables it")
+	@Comment("Restart the game to take effect\nCoexist: automatically switches to JEI when EMI is hidden, and adjusts the interface\nOverride: fully takes over JEI and disables it")
 	@ConfigValue("general.jemi-mode")
 	public static JemiMode jemiMode = JemiMode.OVERRIDE;
 

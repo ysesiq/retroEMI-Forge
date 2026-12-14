@@ -139,7 +139,7 @@
   "config.emi.general.enabled": "启用EMI",
   "config.emi.tooltip.general.enabled": "启用并显示EMI",
   "config.emi.general.jemi_mode": "JEMI 模式",
-  "config.emi.tooltip.general.jemi_mode": "修改本项需要重启游戏\n共存：隐藏EMI时自动切换为JEI，并调整界面\n覆盖：完全代理并禁用JEI",
+  "config.emi.tooltip.general.jemi_mode": "重新启动游戏生效\n共存：隐藏EMI时自动切换为JEI，并调整界面\n覆盖：完全代理并禁用JEI",
   "config.emi.general.cheat_mode": "作弊模式",
   "config.emi.tooltip.general.cheat_mode": "允许开启作弊时直接获得物品",
   "config.emi.general.help_level": "引导等级",
