@@ -14,8 +14,6 @@ import java.util.Set;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
-import com.rewindmc.retroemi.RetroEMICommonUtils;
-import it.unimi.dsi.fastutil.ints.IntList;
 import joptsimple.internal.Strings;
 import net.minecraft.client.Minecraft;
 import shim.org.lwjgl.glfw.GLFW;
@@ -31,7 +29,6 @@ import dev.emi.emi.platform.EmiAgnos;
 import dev.emi.emi.runtime.EmiLog;
 import shim.net.minecraft.client.util.InputUtil;
 import net.minecraft.util.Util;
-import com.rewindmc.retroemi.RetroEMI;
 
 public class EmiConfig {
 	private static final Map<Class<?>, Setter> SETTERS = Maps.newHashMap();
@@ -609,7 +606,7 @@ public class EmiConfig {
 				String commentText = "";
 				if (comment != null) {
 					commentText += "\t/**\n";
-					for (String line : Minecraft.getMinecraft().fontRenderer.listFormattedStringToWidth(comment.value(), 80)) {
+					for (String line : Minecraft.getMinecraft().fontRenderer.listFormattedStringToWidth(comment.value(), 480)) {
 						commentText += "\t * ";
 						commentText += line;
 						commentText += "\n";
