@@ -437,6 +437,7 @@ public class DrawContext extends Gui {
 		RenderTooltipEvent.Pre preEvent = new RenderTooltipEvent.Pre(
 			this.tooltipStack, lines, x, y, this.getScaledWindowWidth(), this.getScaledWindowHeight(), this.getScaledWindowWidth() / 2 - 16, textRenderer
 		);
+		MinecraftForge.EVENT_BUS.post(preEvent);
 		if (preEvent.isCanceled()) {
 			return;
 		}
