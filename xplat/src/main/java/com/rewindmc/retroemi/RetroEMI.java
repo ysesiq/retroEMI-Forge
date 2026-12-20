@@ -194,7 +194,7 @@ public class RetroEMI {
 			return tip;
 		} catch (Throwable e) {
 			EmiLog.error("Error getting tooltip for " + stack, e);
-			return shim.java.List.of(EmiStack.of(stack).getName());
+			return shim.java.List.of(Text.literal(stack.getDisplayName()));
 		}
 	}
 

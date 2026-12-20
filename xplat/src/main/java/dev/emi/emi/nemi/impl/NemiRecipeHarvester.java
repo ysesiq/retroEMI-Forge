@@ -1,5 +1,6 @@
 package dev.emi.emi.nemi.impl;
 
+import codechicken.nei.NEIClientConfig;
 import codechicken.nei.recipe.BrewingRecipeHandler;
 import codechicken.nei.recipe.FireworkRecipeHandler;
 import codechicken.nei.recipe.FuelRecipeHandler;
@@ -28,10 +29,10 @@ public class NemiRecipeHarvester {
     private static final List<Class<? extends TemplateRecipeHandler>> BLACKLISTED_CLASSES = shim.java.List.of(
         ShapedRecipeHandler.class,
 	    ShapelessRecipeHandler.class,
-	    FuelRecipeHandler.class,
+//	    FuelRecipeHandler.class,
 	    FurnaceRecipeHandler.class,
-	    BrewingRecipeHandler.class,
-	    RepairRecipeHandler.class,
+//	    BrewingRecipeHandler.class,
+//	    RepairRecipeHandler.class,
 	    FireworkRecipeHandler.class
     );
 
@@ -45,7 +46,7 @@ public class NemiRecipeHarvester {
     }
 
     public void harvest() {
-        if (BLACKLISTED_CLASSES.contains(baseHandler.getClass())) {
+        if (BLACKLISTED_CLASSES.contains(baseHandler.getClass()) || isHidden(baseHandler)) {
             return;
         }
 
@@ -57,6 +58,19 @@ public class NemiRecipeHarvester {
         for (String recipeId : recipeIds) {
             harvestRecipesForId(recipeId);
         }
+    }
+
+    private static boolean isHidden(TemplateRecipeHandler handler) {
+        Set<String> hidden = NEIClientConfig.hiddenHandlers;
+        if (hidden == null || hidden.isEmpty()) {
+            return false;
+        }
+        for (String id : hidden) {
+            if (id.equals(handler.getHandlerId()) || id.equals( handler.getOverlayIdentifier())) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public Set<String> extractRecipeIds() {

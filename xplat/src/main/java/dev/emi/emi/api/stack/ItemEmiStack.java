@@ -213,10 +213,7 @@ public class ItemEmiStack extends EmiStack implements Batchable {
 		if (isEmpty()) {
 			return EmiPort.literal("");
 		}
-		if (getItemStack().hasDisplayName()) {
-			return Text.literal(getItemStack().getDisplayName());
-		}
-		return Text.literal(getItemStack().getUnlocalizedName());
+		return Text.literal(getItemStack().getDisplayName());
 	}
 
 	@Override
